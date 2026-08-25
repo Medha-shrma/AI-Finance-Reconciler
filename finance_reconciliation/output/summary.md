@@ -1,7 +1,8 @@
 # Reconciliation Summary
 
-**Run date:** 2026-08-25 08:14
-**LLM layer active:** False
+**Run date:** 2026-08-25 09:25
+**Status:** 81 out of 86 orders matched automatically
+**Breakdown:** 60 exact matches, 21 close matches
 
 | Metric | Value |
 |---|---|
@@ -17,16 +18,16 @@
 - L2_fuzzy: 21
 
 ## Exception reasons (sample)
-- [order] ORD1083 (₹17718.13): no matching bank credit found - order was never paid (pending/failed)
-- [order] ORD1082 (₹9616.09): no matching bank credit found - order was never paid (pending/failed)
-- [order] ORD1086 (₹6097.83): no matching bank credit found - order was never paid (pending/failed)
-- [order] ORD1085 (₹8661.46): no matching bank credit found - order was never paid (pending/failed)
-- [order] ORD1084 (₹21891.5): no matching bank credit found - order was never paid (pending/failed)
-- [bank] TXN5082 (₹1434.98): no matching order found - stray credit or LLM layer unavailable to confirm
-- [bank] TXN5085 (₹24694.0): no matching order found - stray credit or LLM layer unavailable to confirm
-- [bank] TXN5089 (₹2578.77): likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
-- [bank] TXN5083 (₹19874.23): no matching order found - stray credit or LLM layer unavailable to confirm
-- [bank] TXN5039 (₹11032.72): likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
+- [order] ORD1085 (Rs.6528.70): No matching bank payment found (order pending / failed)
+- [order] ORD1084 (Rs.16137.09): No matching bank payment found (order pending / failed)
+- [order] ORD1086 (Rs.23041.86): No matching bank payment found (order pending / failed)
+- [order] ORD1082 (Rs.22683.58): No matching bank payment found (order pending / failed)
+- [order] ORD1083 (Rs.4605.85): No matching bank payment found (order pending / failed)
+- [bank] TXN5083 (Rs.19436.97): Bank payment with no matching order (stray credit)
+- [bank] TXN5086 (Rs.17740.42): Bank payment with no matching order (stray credit)
+- [bank] TXN5085 (Rs.14207.78): Bank payment with no matching order (stray credit)
+- [bank] TXN5024 (Rs.11159.87): Likely duplicate bank entry (same amount & reference already matched)
+- [bank] TXN5089 (Rs.10529.13): Likely duplicate bank entry (same amount & reference already matched)
 ...
 
 Full detail in matched.csv and exceptions.csv.

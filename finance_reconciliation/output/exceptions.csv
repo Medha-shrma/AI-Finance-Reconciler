@@ -1,15 +1,15 @@
 side,id,amount,date,reason
-order,ORD1083,17718.13,2026-07-31,no matching bank credit found - order was never paid (pending/failed)
-order,ORD1082,9616.09,2026-08-04,no matching bank credit found - order was never paid (pending/failed)
-order,ORD1086,6097.83,2026-07-05,no matching bank credit found - order was never paid (pending/failed)
-order,ORD1085,8661.46,2026-07-17,no matching bank credit found - order was never paid (pending/failed)
-order,ORD1084,21891.5,2026-07-07,no matching bank credit found - order was never paid (pending/failed)
-bank,TXN5082,1434.98,2026-07-02,no matching order found - stray credit or LLM layer unavailable to confirm
-bank,TXN5085,24694.0,2026-07-23,no matching order found - stray credit or LLM layer unavailable to confirm
-bank,TXN5089,2578.77,2026-07-04,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
-bank,TXN5083,19874.23,2026-08-13,no matching order found - stray credit or LLM layer unavailable to confirm
-bank,TXN5039,11032.72,2026-08-08,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
-bank,TXN5086,14425.49,2026-07-25,no matching order found - stray credit or LLM layer unavailable to confirm
-bank,TXN5084,11689.4,2026-07-15,no matching order found - stray credit or LLM layer unavailable to confirm
-bank,TXN5054,968.42,2026-08-12,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
-bank,TXN5048,11313.07,2026-08-05,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
+order,ORD1085,6528.7,2026-08-02,No matching bank payment found (order pending / failed)
+order,ORD1084,16137.09,2026-08-03,No matching bank payment found (order pending / failed)
+order,ORD1086,23041.86,2026-07-05,No matching bank payment found (order pending / failed)
+order,ORD1082,22683.58,2026-07-21,No matching bank payment found (order pending / failed)
+order,ORD1083,4605.85,2026-07-21,No matching bank payment found (order pending / failed)
+bank,TXN5083,19436.97,2026-08-13,Bank payment with no matching order (stray credit)
+bank,TXN5086,17740.42,2026-08-13,Bank payment with no matching order (stray credit)
+bank,TXN5085,14207.78,2026-07-11,Bank payment with no matching order (stray credit)
+bank,TXN5024,11159.87,2026-07-06,Likely duplicate bank entry (same amount & reference already matched)
+bank,TXN5089,10529.13,2026-07-12,Likely duplicate bank entry (same amount & reference already matched)
+bank,TXN5042,4333.5,2026-07-16,Likely duplicate bank entry (same amount & reference already matched)
+bank,TXN5084,19255.63,2026-07-05,Bank payment with no matching order (stray credit)
+bank,TXN5082,4244.59,2026-07-06,Bank payment with no matching order (stray credit)
+bank,TXN5090,2043.71,2026-07-30,Likely duplicate bank entry (same amount & reference already matched)

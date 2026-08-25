@@ -1,26 +1,21 @@
-# AI Finance Controller — Bank ↔ Orders Reconciliation Agent
+# ReconAI — Cutting through the mismatch
+### Bank ↔ Orders Reconciliation Dashboard & Agent
 
 **Track:** AI Finance Controller (Razorpay AI Buildathon)
+**App Name:** ReconAI
+**Tagline:** "Cutting through the mismatch"
 
-## The problem
+---
 
-Every merchant has two records of the same money: what the **bank** says came in,
-and what the **internal system** says was ordered/invoiced. These rarely match
-perfectly — delayed settlement, gateway fees, typo'd reference numbers, duplicate
-entries, and outright failed payments all create drift. Today this reconciliation
-is done by hand in spreadsheets. This agent automates it and — critically — is
-honest about what it *can't* resolve.
+## The Problem
 
-## What it does
+Every merchant has two records of the same money: what the **bank** says came in, and what the **internal system** says was ordered/invoiced. These rarely match perfectly — delayed settlement, gateway fees, typo'd reference numbers, duplicate entries, and outright failed payments all create drift. 
 
-Given a batch of orders and a bank statement (86 orders / 90 bank transactions in
-this run, synthetic but realistic), it:
-1. Matches records with **increasing tolerance**, escalating from cheap/certain to
-   expensive/fuzzy logic
-2. Reports a **measured match rate**, not a demo-only success path
-3. Produces a **classified exception list** — every unresolved record has a reason
+Today this reconciliation is done by hand in spreadsheets. **ReconAI** automates it through a multi-stage intelligent matching funnel and — critically — provides total transparency and honesty on what it *can't* resolve.
 
-## Architecture — 3-layer matching funnel
+---
+
+## 3-Layer Matching Funnel Architecture
 
 ```
 Orders CSV ─┐
@@ -33,55 +28,46 @@ Bank CSV ───┘        │ unmatched
                       ▼
              Layer 3: LLM judgment (Claude) — only called on the small shortlist
                        of plausible ambiguous pairs, decides match/no-match with
-                       a stated reason. Skipped gracefully if no API key is set —
-                       falls through to Layer 4 rather than guessing.
+                       a stated reason. Skipped gracefully if no API key is set.
                       │ still unmatched
                       ▼
              Exception list — classified as: never paid, stray credit,
                        likely duplicate, or needs manual review
 ```
 
-The LLM is used **only where deterministic logic genuinely can't decide** — not
-as a first resort. This keeps it cheap, explainable, and auditable (every match
-carries the layer + reason that resolved it).
+---
 
-## Results (this run)
+## Key Features
 
-| Metric | Value |
-|---|---|
-| Total orders | 86 |
-| Match rate | 94.2% |
-| Resolved by exact match (L1) | 60 |
-| Resolved by fuzzy match (L2) | 21 |
-| Unresolved orders (exceptions) | 5 — all genuinely unpaid/pending, correctly identified |
-| Unresolved bank txns (exceptions) | 9 — mix of stray credits and duplicate entries, correctly flagged |
+1. **Dark Neon Fintech UI/UX**: High-fidelity dashboard inspired by modern financial interfaces with ambient mesh gradients, sleek stats cards, and glowing visual cues.
+2. **Reconciliation Overview Stats**: Real-time display of **Total Orders**, **Match Rate %**, **Matched Records**, and **Exceptions**.
+3. **Interactive Match Rate Donut Gauge**: Animated circular confidence gauge with layer-by-layer distribution bars.
+4. **Dual Data Tables with Live Search & Tabs**:
+   - **✨ Matched Records**: Color-coded emerald green rows with Resolution Layer badges (`L1 Exact`, `L2 Fuzzy`, `L3 LLM`) and match reason.
+   - **⚠️ Exceptions & Anomalies**: Color-coded rose/amber rows with Side badges (`ORDER`, `BANK`), formatted currency (`₹`), and specific classification reason.
+   - **📊 Split View**: Side-by-side view for quick audit comparisons.
+5. **Real-Time Actions**:
+   - **"Run Reconciliation"**: Triggers 3-layer matching and updates all dashboard cards and tables live without page reloads.
+   - **"Regen Data"**: Re-generates synthetic datasets with realistic messy anomalies on the fly.
+   - **Export Reports**: Instant one-click downloads for `matched.csv`, `exceptions.csv`, and `summary.md`.
 
-Full detail: `output/matched.csv`, `output/exceptions.csv`, `output/summary.md`
+---
 
-## How to run it
+## How to Run Locally
 
+### 1. Install Dependencies
 ```bash
-pip install pandas rapidfuzz anthropic --break-system-packages
-python3 generate_data.py     # creates data/orders.csv and data/bank_statement.csv
-python3 reconcile.py         # runs the 3-layer match, writes output/
+pip install flask pandas rapidfuzz
 ```
 
-To enable the Layer 3 LLM judgment step, set `ANTHROPIC_API_KEY` before running
-`reconcile.py`. Without it, the pipeline still runs fully and correctly falls
-back to reporting those pairs as exceptions rather than guessing.
+### 2. Launch the Web Dashboard
+```bash
+python app.py
+```
+Open your browser and navigate to: **[http://127.0.0.1:5000](http://127.0.0.1:5000)**
 
-## Why this design
-
-- **Layered, not all-AI**: cheapest/most-certain checks run first; the LLM only
-  sees the handful of genuinely ambiguous leftovers, keeping cost and latency low.
-- **Auditable**: every match records which layer resolved it and why.
-- **Honest**: exceptions are classified, not hidden. A 100% match rate on messy
-  real-world data is a red flag, not a win — this reports 94.2% and shows exactly
-  what's left over and why.
-
-## Next steps for a fuller submission
-
-- Swap synthetic CSVs for a live Razorpay test-mode settlement report + a mock
-  orders table
-- Add a small dashboard (upload → reconcile → live table view) — see build plan
-- Add throughput timing for the "throughput + accuracy" bar the track asks for
+### 3. CLI Mode (Optional)
+```bash
+python generate_data.py   # creates data/orders.csv and data/bank_statement.csv
+python reconcile.py       # runs the 3-layer match and writes output/
+```

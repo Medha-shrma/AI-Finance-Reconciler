@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReconAI — Cutting through the mismatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Ambient Background Glow & Particle Canvas -->
+  <div class="ambient-glow-wrapper">
+    <div class="ambient-spotlight"></div>
+    <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+  </div>
+
+  <div class="app-layout">
+    <!-- Clean Minimalist Top Navbar -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-brand">
+          <span class="brand-logo-text">recon<span class="brand-accent">ai</span></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#overview" class="nav-link">Overview</a>
+          <a href="#records" class="nav-link">Records</a>
+          <button class="nav-link-btn" onclick="toggleDetailsModal()">How it works</button>
+          <a href="/api/download/summary" class="nav-link" download>Audit Report ↗</a>
+        </nav>
+
+        <div class="nav-cta-group">
+          <div class="live-pill">
+            <span class="live-dot"></span>
+            <span id="navStatusText">Engine Ready</span>
+          </div>
+          <button class="btn btn-mint-sm" onclick="runReconciliation()">
+            <span>Reconcile Now ↗</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Hero Content: Spotlight on Logo, Tagline & Core Match Action -->
+    <main class="main-content" id="overview">
+      <section class="hero-section">
+        <div class="hero-content">
+          <!-- Spotlight Tagline & Headline -->
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Intelligent Finance Reconciliation</span>
+          </div>
+
+          <h1 class="hero-headline">
+            When your finances mismatch.<br>
+            <span class="text-gradient">Think ReconAI.</span>
+          </h1>
+
+          <p class="hero-tagline">
+            Cutting through the mismatch between internal orders and bank statements with multi-layered deterministic logic and AI auditing.
+          </p>
+
+          <!-- Core Value Proof Points -->
+          <div class="hero-proof-pills">
+            <div class="proof-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>3-Tier Funnel</span>
+            </div>
+            <div class="proof-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>₹50 & ±3-Day Tolerance</span>
+            </div>
+            <div class="proof-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Full Audit Traceability</span>
+            </div>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btnHeroReconcile" onclick="runReconciliation()">
+              <span class="btn-spinner" id="btnSpinner"></span>
+              <span id="btnText">Run Reconciliation ↗</span>
+            </button>
+            <button class="btn btn-outline" id="btnGenData" onclick="generateDataset()">
+              <span>Regenerate Test Data</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Match Metric Banner (Hero Numbers in Spotlight) -->
+        <div class="metric-banner-card">
+          <div class="metric-col main-metric">
+            <span class="metric-label">Automated Match Rate</span>
+            <div class="metric-huge" id="valMatchRate">94.2%</div>
+            <span class="metric-sub" id="heroSummarySentence">81 of 86 orders resolved automatically</span>
+          </div>
+
+          <div class="metric-divider"></div>
+
+          <div class="metric-col">
+            <span class="metric-label">Resolution Breakdown</span>
+            <div class="metric-value-lg" id="valMatchedCount">81 <span class="metric-sub-inline">Matched</span></div>
+            <span class="metric-sub" id="howText">60 exact matches, 21 close matches</span>
+          </div>
+
+          <div class="metric-divider"></div>
+
+          <div class="metric-col">
+            <span class="metric-label">Exceptions / Review</span>
+            <div class="metric-value-lg text-amber" id="valExceptionCount">14 <span class="metric-sub-inline">Flagged</span></div>
+            <span class="metric-sub" id="subExceptions">5 unpaid orders, 9 stray/duplicate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Clean Data Tables Section -->
+      <section class="records-section" id="records">
+        <div class="section-header">
+          <div class="section-header-left">
+            <h2 class="section-title">Audit Ledger & Transaction Results</h2>
+            <p class="section-subtitle">Real-time breakdown of reconciled orders and unresolved exceptions.</p>
+          </div>
+
+          <div class="table-controls">
+            <!-- Tab Switcher -->
+            <div class="segmented-tabs">
+              <button class="tab-btn active" id="tabBtnMatched" onclick="switchTableTab('matched')">
+                <span>Matched</span>
+                <span class="count-pill count-green" id="badgeMatchedCount">81</span>
+              </button>
+              <button class="tab-btn" id="tabBtnExceptions" onclick="switchTableTab('exceptions')">
+                <span>Needs Review</span>
+                <span class="count-pill count-amber" id="badgeExceptionsCount">14</span>
+              </button>
+              <button class="tab-btn" id="tabBtnAll" onclick="switchTableTab('all')">
+                <span>All</span>
+              </button>
+            </div>
+
+            <!-- Instant Search Input -->
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="globalSearchInput" placeholder="Filter by ID, amount, or reason..." oninput="handleSearch(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Ledger Table Container -->
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Order / Transaction</th>
+                  <th style="width: 18%;">Amount</th>
+                  <th style="width: 20%;">Status</th>
+                  <th style="width: 40%;">Why</th>
+                </tr>
+              </thead>
+              <tbody id="reconTableBody">
+                <!-- Dynamically populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <span class="footer-brand">ReconAI</span>
+          <span class="footer-sep">•</span>
+          <span class="footer-tag">Cutting through the mismatch</span>
+        </div>
+        <div class="footer-right">
+          <a href="/api/download/matched" class="footer-link" download>Download Matched CSV</a>
+          <a href="/api/download/exceptions" class="footer-link" download>Download Exceptions CSV</a>
+          <a href="/api/download/summary" class="footer-link" download>Markdown Summary</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- How It Works Modal -->
+  <div class="modal-overlay" id="detailsModal" onclick="handleModalOverlayClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">How ReconAI Works</h3>
+          <p class="modal-sub">3-tier deterministic matching with zero-hallucination escalation</p>
+        </div>
+        <button class="modal-close" onclick="toggleDetailsModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="funnel-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Exact Match</h4>
+            <p>Matches transactions where the amount, settlement date, and UTR/payment reference agree exactly.</p>
+          </div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Close Match (Fuzzy Tolerance)</h4>
+            <p>Tolerates amount differences up to ₹50.00 (partial fees), date drift within ±3 days, and UTR typos above 70% string similarity.</p>
+          </div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>AI Judgment (Claude LLM)</h4>
+            <p>Leftover ambiguous pairs with matching customer narrations are analyzed with structured reasoning and an audit rationale.</p>
+          </div>
+        </div>
+        <div class="funnel-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Honest Exception Classification</h4>
+            <p>Unresolved records are classified into distinct buckets: genuine unpaid orders, stray bank credits, or duplicate entries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="toggleDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
