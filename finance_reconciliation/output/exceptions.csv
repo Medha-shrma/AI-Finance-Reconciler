@@ -1,0 +1,15 @@
+side,id,amount,date,reason
+order,ORD1083,17718.13,2026-07-31,no matching bank credit found - order was never paid (pending/failed)
+order,ORD1082,9616.09,2026-08-04,no matching bank credit found - order was never paid (pending/failed)
+order,ORD1086,6097.83,2026-07-05,no matching bank credit found - order was never paid (pending/failed)
+order,ORD1085,8661.46,2026-07-17,no matching bank credit found - order was never paid (pending/failed)
+order,ORD1084,21891.5,2026-07-07,no matching bank credit found - order was never paid (pending/failed)
+bank,TXN5082,1434.98,2026-07-02,no matching order found - stray credit or LLM layer unavailable to confirm
+bank,TXN5085,24694.0,2026-07-23,no matching order found - stray credit or LLM layer unavailable to confirm
+bank,TXN5089,2578.77,2026-07-04,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
+bank,TXN5083,19874.23,2026-08-13,no matching order found - stray credit or LLM layer unavailable to confirm
+bank,TXN5039,11032.72,2026-08-08,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
+bank,TXN5086,14425.49,2026-07-25,no matching order found - stray credit or LLM layer unavailable to confirm
+bank,TXN5084,11689.4,2026-07-15,no matching order found - stray credit or LLM layer unavailable to confirm
+bank,TXN5054,968.42,2026-08-12,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
+bank,TXN5048,11313.07,2026-08-05,likely duplicate bank entry (identical amount/date/UTR to a matched transaction)
